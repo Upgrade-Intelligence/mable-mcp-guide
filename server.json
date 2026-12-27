@@ -1,0 +1,14 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "gg.mable/mable",
+  "description": "Make game art, sound, music and 3D models, then playtest and publish your HTML game.",
+  "title": "Mable",
+  "version": "1.1.0",
+  "websiteUrl": "https://mable.gg/mcp",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mable.gg/mcp"
+    }
+  ]
+}
