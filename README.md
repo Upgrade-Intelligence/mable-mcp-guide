@@ -1,18 +1,22 @@
 # Mable MCP
 
-用 Claude Code、Codex 或 Cursor 制作游戏美术、动画、声音和 3D 模型，再试玩并发布 HTML 游戏。
+English | [简体中文](README.zh-CN.md)
 
-这是 Mable 远程 MCP 服务的公开接入说明。服务由 Mable 托管；本仓库提供文档和配置示例，不包含服务端实现，也不需要本地启动服务。
+Make game art, animation, sound, music, voices and 3D models from your AI tool, then playtest and publish your HTML game.
 
-| 项目 | 内容 |
+Mable runs this remote MCP server for you. This repository has the connection guide and configuration examples only. There is nothing to install or run locally.
+
+| | |
 | --- | --- |
-| 服务地址 | `https://mable.gg/mcp` |
-| 传输方式 | Streamable HTTP |
-| 登录方式 | 浏览器 OAuth，使用 Mable 账号，无需 API Key |
-| 官方 Registry 名称 | `gg.mable/mable` |
-| 官方说明 | [Mable MCP](https://mable.gg/mcp) · [机器可读指南](https://mable.gg/mcp.md) |
+| Server address | `https://mable.gg/mcp` |
+| Transport | Streamable HTTP |
+| Sign-in | OAuth in the browser with a Mable account. No API key. |
+| MCP Registry name | `gg.mable/mable` |
+| Official pages | [Mable MCP](https://mable.gg/mcp) · [Guide for AI agents](https://mable.gg/mcp.md) |
 
-## 快速接入
+## Connect
+
+Remote MCP access depends on your app version, plan and workspace permissions.
 
 ### Claude Code
 
@@ -20,7 +24,17 @@
 claude mcp add --transport http --scope user mable https://mable.gg/mcp
 ```
 
-打开 Claude Code，输入 `/mcp`，选择 `mable`，点击 Authenticate，在浏览器中登录 Mable 并核对授权内容。返回客户端后检查连接状态与工具列表。
+In Claude Code, type `/mcp`, pick `mable` and choose Authenticate. Sign in to Mable and click Allow.
+
+### Claude (web and desktop)
+
+Go to Customize, Connectors, Add custom connector, and paste `https://mable.gg/mcp`. Sign in to Mable and click Allow. In a chat, click +, open Connectors and turn on Mable.
+
+### ChatGPT (web)
+
+Open the [Mable plugin page](https://chatgpt.com/plugins/plugin_asdk_app_6afd0391ad64819183f598466adb7834) and click Connect. Sign in to Mable and click Allow. In a new chat, type `@` and select Mable.
+
+If you can't install the plugin, open Plugins, click +, choose Add custom MCP server, set authentication to OAuth and paste the server address.
 
 ### Codex
 
@@ -29,11 +43,9 @@ codex mcp add mable --url https://mable.gg/mcp
 codex mcp login mable
 ```
 
-在浏览器中完成 Mable 登录和授权，回到 Codex 检查 MCP 连接。可用 `codex mcp get mable` 核对配置；配置存在不等于已经授权成功，还需实际读取工具列表。
-
 ### Cursor
 
-在 `~/.cursor/mcp.json` 中合并以下配置，保留其他已有服务器：
+Merge this into `~/.cursor/mcp.json` and keep your other servers:
 
 ```json
 {
@@ -45,51 +57,63 @@ codex mcp login mable
 }
 ```
 
-打开 Cursor 的 MCP 设置，找到 Mable，按提示在浏览器中登录和授权。确认连接成功且工具可用后再使用。客户端版本、套餐和组织策略可能影响远程 MCP 的可用性。
+If sign-in doesn't open, click Connect next to mable in Cursor's MCP settings.
 
-## 能做什么
+On cursor.com, open Customize, MCPs, New MCP Server. Click Add, then Custom MCP, and paste the address. Go back to Customize, MCPs and click Sign In.
 
-- **游戏素材**：角色、道具、背景、精灵动画、透明特效、音效、背景音乐、配音、3D 模型及角色骨骼动画。
-- **试玩与发布**：检查手机或电脑上的启动、画面、控制和性能；经你确认后发布 HTML 游戏，取得分享链接。
-- **作品管理**：查询作品、取回游戏文件、调整可见性、下架作品和查看游玩数据。
-- **Remix**：从作者允许 Remix 的公开作品开始创作。
+### Antigravity
 
-工具名称、参数及可用能力以连接后的工具列表和[官方指南](https://mable.gg/mcp.md)为准。将文件保存到项目，需要客户端具有该项目目录的写权限。
+```sh
+agy mcp add mable https://mable.gg/mcp
+```
 
-## 示例提示词
+In Antigravity, type `/mcp`, pick `mable` and choose Authenticate. Sign in to Mable, click Allow, then copy the code and paste it back into Antigravity.
 
-先从只读操作检查连接：
+In the Antigravity editor, open the agent panel, click …, MCP Servers, Manage MCP Servers, View raw config. Add `mable` with `serverUrl` set to the server address.
 
-> 查看 Mable 的手机游戏平台要求。先不要生成素材或发布作品。
+### Grok (web)
 
-再按需要使用：
+Open [grok.com/connectors](https://grok.com/connectors), pick Custom and click Add a custom connector. Name it Mable, paste the server address and click Add MCP. Click Connect if Grok shows it, then sign in to Mable and click Allow.
 
-> 为我的游戏制作一个透明背景的木制宝箱图标，先查询价格和余额，等我确认后再生成。
+## What you can do
 
-> 用我提供的角色图片制作行走和跳跃精灵动画。先说明交付格式并查询价格。
+- **Game assets**: characters, props, backgrounds, sprite animation, transparent effects, sound effects, music, voice lines, and static or rigged 3D models. 3D animation clips are not included.
+- **Playtest and publish**: check startup, rendering, controls and performance at phone or desktop size. Publish after you approve and get a link to share.
+- **Manage games**: list games, download game files, change visibility, take a game offline and see how people played.
+- **Remix**: start from a public game whose creator allows remixes.
 
-> 检查当前 HTML 游戏在手机上的启动、触摸控制和素材加载，给出需要修复的问题，暂不发布。
+The tool list on your connection is the source of truth. Saving files needs an app that can write to your project folder.
 
-> 把已通过检查的游戏发布为仅链接可见。发布前让我确认标题和可见性，完成后给我分享链接。
+## Try asking
 
-## 费用与使用边界
+> Show me Mable's rules for phone games. Don't generate or publish anything yet.
 
-素材生成可能消耗 Mable 积分，应在生成前查询价格和余额。AI 服务存在实际成本；本指南不承诺固定免费额度。当前费用规则以 Mable 页面与工具报价为准。
+> Make a wooden treasure chest icon with a transparent background. Check the price and my balance first, and wait for my OK.
 
-试玩不会自动发布游戏。发布前应核对内容和可见性；仅链接可见适合先发给朋友体验。自动试玩可能漏掉问题，发布前也应亲自体验。
+> Make walk and jump sprite animations from my character image. Tell me the output format and price first.
 
-OAuth 授权应在 Mable 的登录页面完成，不要把密码、访问令牌或私有素材写进公开 Issue。遇到授权失败时，先核对服务地址和客户端连接状态，再按客户端提示重新登录。
+> Check how this HTML game starts, responds to touch and loads files on a phone. List what to fix and don't publish it.
 
-## 进一步阅读
+> Publish this game as link-only. Let me confirm the title and visibility first, then give me the link.
 
-- [用 Claude Code 制作游戏素材](https://mable.gg/guides/make-game-assets-with-claude-code)
-- [游戏开发 MCP 指南](https://mable.gg/guides/mcp-servers-for-game-development)
-- [发布 HTML 游戏](https://mable.gg/publish-html-game.md)
-- [支持入口](https://mable.gg/support)
-- [Registry 描述文件](server.json)
+## Cost and limits
 
-`server.json` 对应官方 Registry 已发布的 1.1.0 描述，仅记录公开服务信息。文档仓库不是服务实现仓库，因此不将它填入声明服务源码的 `repository` 字段。
+Connecting, playtesting and publishing cost no Mable credits. Generating assets can use credits. Ask your AI for the price and your balance first. Prices on Mable and in the tools are the current ones.
 
-## 文档许可
+Each new connection has a total spending limit that doesn't reset each week, and high-cost video generation is off. You can change both in your [connection settings](https://studio.mable.gg/settings/connected-apps).
 
-本仓库的文档采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.zh-hans)，配置示例采用 [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/deed.zh-hans)。许可只涵盖本仓库内容；Mable 服务、商标及用户生成素材适用各自规则。
+A playtest never publishes your game and may miss problems, so play it yourself too. Sign in only on Mable's own page. Never put passwords, access tokens or private assets in a public issue.
+
+## Learn more
+
+- [Make game assets with Claude Code](https://mable.gg/guides/make-game-assets-with-claude-code)
+- [MCP servers for game development](https://mable.gg/guides/mcp-servers-for-game-development)
+- [Publish an HTML game](https://mable.gg/publish-html-game.md)
+- [Support](https://mable.gg/support)
+- [Registry description](server.json)
+
+`server.json` matches version 1.1.0 in the official MCP Registry and describes the public service only.
+
+## License
+
+Documentation is under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Configuration examples are under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). The license covers this repository only. The Mable service, trademarks and user-made assets follow their own terms.
